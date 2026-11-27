@@ -2,6 +2,8 @@
 
 A standalone Angular 21 conversion of the original English and Telugu website. The original `../HAF-Website` directory is not modified or needed to build and deploy this application.
 
+A React edition of the same site, with page transitions, scroll animations and 3D scenes, lives in [`react/`](react/README.md). It is a separate app with its own dependencies. It reuses this project's `public` assets, and its text is extracted from the Angular page sources.
+
 ## Run Locally
 
 Use Node.js 24.x and npm. Angular CLI is installed locally with this project's dependencies; a global installation is not required.

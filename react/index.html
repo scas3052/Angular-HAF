@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Holy Army Fellowship</title>
+    <meta name="description" content="Holy Army Fellowship. Join us in worship and fellowship as we grow together in faith and service." />
+    <meta name="theme-color" content="#0b1026" />
+    <meta name="color-scheme" content="light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Holy Army Fellowship" />
+    <meta property="og:title" content="Holy Army Fellowship" />
+    <meta property="og:description" content="Holy Army Fellowship. Join us in worship and fellowship as we grow together in faith and service." />
+    <meta property="og:image" content="https://holyarmyfellowship.org/src/images/bg/Logo%20Png.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" href="/src/images/optimized/favicon.png" />
+    <link rel="apple-touch-icon" href="/src/images/bg/logo-emblem.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+Telugu:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&display=swap"
+    />
+    <link rel="preload" as="image" href="/src/images/bg/logo-emblem.webp" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #0b1026;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at 50% 42%, #1d2752 0%, #0b1026 62%);
+      }
+      #boot img {
+        width: 96px;
+        height: 96px;
+        filter: drop-shadow(0 0 28px rgba(245, 196, 81, 0.55));
+        animation: boot-pulse 1.6s ease-in-out infinite;
+      }
+      @keyframes boot-pulse {
+        50% {
+          transform: scale(1.06);
+          filter: drop-shadow(0 0 42px rgba(245, 196, 81, 0.8));
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot img {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="boot" aria-hidden="true"><img src="/src/images/bg/logo-emblem.webp" alt="" /></div>
+    </div>
+    <noscript>Holy Army Fellowship needs JavaScript to run. Please enable it and reload the page.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,229 @@
+@property --founder-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.chosen-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.72fr) 1.28fr;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+
+/* ---------- Founder portrait ---------- */
+.founder {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+  margin: 0;
+  padding: 12px;
+  isolation: isolate;
+}
+
+.founder-glow,
+.founder-ring,
+.founder-frame {
+  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+}
+
+.founder-glow {
+  position: absolute;
+  inset: -8%;
+  z-index: -2;
+  background: radial-gradient(circle at 50% 35%, rgb(212 175 55 / 0.45), transparent 65%);
+  filter: blur(30px);
+  animation: founder-breathe 6s ease-in-out infinite;
+}
+
+.founder-ring {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: conic-gradient(
+    from var(--founder-angle),
+    var(--gold-300),
+    transparent 25%,
+    var(--gold-500) 50%,
+    transparent 75%,
+    var(--gold-300)
+  );
+  animation: founder-spin 7s linear infinite;
+}
+
+.founder-frame {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--ink-800);
+  box-shadow: var(--shadow-lg);
+}
+
+.founder-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 1.2s var(--ease-out);
+}
+
+.founder:hover .founder-frame img {
+  transform: scale(1.06);
+}
+
+@keyframes founder-spin {
+  to {
+    --founder-angle: 360deg;
+  }
+}
+
+@keyframes founder-breathe {
+  50% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+}
+
+/* ---------- Chapters ---------- */
+.chosen-heading {
+  text-align: start;
+}
+
+.chapters {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.chapter {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(20 27 61 / 0.07);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.45s, border-color 0.45s;
+}
+
+.chapter::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--gold-300), var(--gold-700));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.chapter.is-open {
+  border-color: rgb(212 175 55 / 0.45);
+  box-shadow: var(--shadow);
+}
+
+.chapter.is-open::before {
+  transform: scaleY(1);
+}
+
+.chapter-heading {
+  margin: 0;
+  font: inherit;
+}
+
+.chapter-toggle {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 1.3rem;
+  border: 0;
+  background: none;
+  color: var(--ink-900);
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+
+.chapter-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+  color: var(--ink-900);
+  box-shadow: 0 8px 18px rgb(212 175 55 / 0.3);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.chapter-toggle:hover .chapter-icon,
+.chapter.is-open .chapter-icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.chapter-num {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-ink);
+}
+
+.chapter-chevron {
+  color: var(--gold-700);
+}
+
+.chapter-panel {
+  overflow: hidden;
+}
+
+.chapter-body {
+  padding: 0.2rem 1.5rem 1.6rem calc(2.3rem + 46px);
+}
+
+.chapter-body > * + * {
+  margin-top: 1rem;
+}
+
+@media (max-width: 900px) {
+  .chosen-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .founder {
+    position: relative;
+    top: 0;
+    width: min(100%, 320px);
+    margin-inline: auto;
+  }
+
+  .chosen-heading {
+    text-align: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .chapter-toggle {
+    grid-template-columns: auto 1fr auto;
+    gap: 0.8rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .chapter-num {
+    display: none;
+  }
+
+  .chapter-body {
+    padding: 0.2rem 1.1rem 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .founder-glow,
+  .founder-ring {
+    animation: none;
+  }
+}

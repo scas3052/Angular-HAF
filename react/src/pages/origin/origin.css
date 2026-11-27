@@ -1,0 +1,153 @@
+.origin-section {
+  overflow: hidden;
+}
+
+.timeline {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+  perspective: 1200px;
+}
+
+.timeline-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 4px;
+  background: rgb(15 23 42 / 0.08);
+}
+
+.timeline-line {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--gold-300), var(--gold-500), var(--gold-700));
+  box-shadow: 0 0 18px rgb(212 175 55 / 0.6);
+  transform-origin: top;
+}
+
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.timeline-item.is-left .timeline-card {
+  grid-column: 1;
+  margin-right: clamp(2.2rem, 5vw, 3.5rem);
+  transform-origin: right center;
+}
+
+.timeline-item.is-right .timeline-card {
+  grid-column: 2;
+  margin-left: clamp(2.2rem, 5vw, 3.5rem);
+  transform-origin: left center;
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 1.6rem;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ink-900), var(--ink-700));
+  color: var(--gold-300);
+  box-shadow: 0 0 0 6px var(--cream), 0 0 0 8px rgb(212 175 55 / 0.4);
+}
+
+.timeline-card {
+  position: relative;
+  padding: 2rem 1.8rem;
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: box-shadow 0.4s, transform 0.4s var(--ease-out);
+}
+
+.timeline-card::before {
+  content: attr(data-date);
+  position: absolute;
+  right: 1rem;
+  bottom: -0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  line-height: 1;
+  color: rgb(212 175 55 / 0.1);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.timeline-card::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--gold-300), var(--gold-700));
+}
+
+.timeline-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.timeline-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgb(212 175 55 / 0.14);
+  color: var(--gold-ink);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+}
+
+.timeline-title {
+  margin: 0.9rem 0 0.6rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  color: var(--ink-900);
+}
+
+.timeline-card p {
+  position: relative;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+@media (max-width: 760px) {
+  .timeline-track {
+    left: 22px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-dot {
+    left: 22px;
+  }
+
+  .timeline-item.is-left .timeline-card,
+  .timeline-item.is-right .timeline-card {
+    grid-column: 1;
+    margin: 0 0 0 3.6rem;
+  }
+}

@@ -1,0 +1,199 @@
+/* ---------- SplitText ---------- */
+.split-visual {
+  display: inline;
+}
+
+.split-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.split-unit {
+  display: inline-block;
+  will-change: transform, filter, opacity;
+}
+
+/* ---------- ShinyText ---------- */
+.shiny-text {
+  color: #fff;
+  background: linear-gradient(110deg, #ffffff 35%, var(--gold-300) 48%, #fff6d6 52%, #ffffff 65%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shiny-text 6s linear infinite;
+}
+
+@keyframes shiny-text {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+/* ---------- Magnetic ---------- */
+.magnetic {
+  display: inline-block;
+}
+
+/* ---------- TiltCard ---------- */
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+.tilt-card:hover .tilt-glare {
+  opacity: 1;
+}
+
+/* ---------- Aurora ---------- */
+.aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  filter: blur(60px) saturate(1.2);
+  opacity: 0.75;
+}
+
+.aurora span {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  animation: aurora-drift 22s ease-in-out infinite alternate;
+}
+
+.aurora span:nth-child(1) {
+  top: -20%;
+  left: -10%;
+  width: 55vmax;
+  height: 40vmax;
+  background: radial-gradient(closest-side, rgba(245, 196, 81, 0.45), transparent);
+}
+
+.aurora span:nth-child(2) {
+  top: 10%;
+  right: -15%;
+  width: 50vmax;
+  height: 45vmax;
+  background: radial-gradient(closest-side, rgba(99, 102, 241, 0.42), transparent);
+  animation-duration: 26s;
+  animation-delay: -6s;
+}
+
+.aurora span:nth-child(3) {
+  bottom: -30%;
+  left: 25%;
+  width: 45vmax;
+  height: 35vmax;
+  background: radial-gradient(closest-side, rgba(56, 189, 248, 0.25), transparent);
+  animation-duration: 30s;
+  animation-delay: -12s;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 8%, 0) rotate(25deg) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-6%, -4%, 0) rotate(-15deg) scale(0.95);
+  }
+}
+
+/* ---------- Starfield ---------- */
+.starfield {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.starfield span {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  opacity: var(--star-opacity, 0.8);
+  animation: twinkle 5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: var(--star-opacity, 0.8);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.1;
+    transform: scale(0.6);
+  }
+}
+
+/* ---------- Marquee ---------- */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+
+.marquee.is-reverse .marquee-track {
+  animation-direction: reverse;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .shiny-text {
+    animation: none;
+  }
+}

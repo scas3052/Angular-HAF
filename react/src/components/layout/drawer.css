@@ -1,0 +1,124 @@
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(5, 8, 22, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120;
+  width: min(88vw, 380px);
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.1rem 2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #fff;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(245, 196, 81, 0.18), transparent 55%),
+    radial-gradient(circle at 0% 100%, rgba(88, 101, 242, 0.18), transparent 50%),
+    linear-gradient(180deg, var(--ink-800), var(--ink-900));
+  box-shadow: -30px 0 80px rgba(3, 6, 20, 0.55);
+  outline: none;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(245, 196, 81, 0.18);
+}
+
+.drawer-emblem {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 14px rgba(245, 196, 81, 0.5));
+}
+
+.drawer-close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-out), background-color 0.3s;
+}
+
+.drawer-close:hover,
+.drawer-close:focus-visible {
+  transform: rotate(90deg);
+  background: rgba(245, 196, 81, 0.2);
+}
+
+.drawer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.drawer-list .nav-link {
+  display: flex;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  font-size: 1rem;
+}
+
+.drawer-list .nav-link::after {
+  display: none;
+}
+
+.drawer-list .nav-link > i {
+  width: 1.4rem;
+  text-align: center;
+  color: var(--gold-500);
+}
+
+.drawer-group-label {
+  margin: 0.8rem 1rem 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-500);
+}
+
+.drawer-sub {
+  padding-left: 0.85rem;
+  border-left: 1px solid rgba(245, 196, 81, 0.2);
+  margin-left: 1.4rem;
+}
+
+.drawer-divider {
+  height: 1px;
+  margin: 0.75rem 0.5rem;
+  background: linear-gradient(90deg, transparent, rgba(245, 196, 81, 0.35), transparent);
+}
+
+.drawer-lang {
+  margin-top: 0.75rem;
+  justify-content: center;
+  color: var(--ink-900) !important;
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+  font-weight: 800;
+}
+
+.drawer-lang > i {
+  color: var(--ink-900) !important;
+}

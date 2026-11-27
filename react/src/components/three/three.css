@@ -1,0 +1,64 @@
+.scene-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scene-glow {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 196, 81, 0.34), rgba(109, 124, 255, 0.12) 46%, transparent 70%);
+  filter: blur(34px);
+  animation: scene-glow 6s ease-in-out infinite alternate;
+}
+
+.scene-candle .scene-glow {
+  background: radial-gradient(circle, rgba(255, 170, 70, 0.42), rgba(180, 80, 30, 0.12) 45%, transparent 70%);
+}
+
+.scene-halo .scene-glow,
+.scene-gallery .scene-glow {
+  background: radial-gradient(circle, rgba(140, 150, 255, 0.3), rgba(245, 196, 81, 0.12) 50%, transparent 72%);
+}
+
+.scene-stage {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 1.4s var(--ease-out),
+    transform 1.6s var(--ease-out);
+}
+
+.scene-stage.is-ready {
+  opacity: 1;
+  transform: none;
+}
+
+.scene-stage canvas {
+  display: block;
+}
+
+@keyframes scene-glow {
+  from {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-glow {
+    animation: none;
+  }
+
+  .scene-stage {
+    transition: opacity 0.4s linear;
+    transform: none;
+  }
+}
