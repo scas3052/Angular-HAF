@@ -57,6 +57,15 @@ export function useFit(width: number): number {
   return Math.min(1, (viewportWidth * frame.width) / width);
 }
 
+/**
+ * Rightward shift (world units at full scale) applied only while the scene sits in a side column,
+ * trading spare room at the screen edge for a clear gutter beside the text on its left.
+ */
+export function useNudge(offset: number, scale: number): number {
+  const frame = useContext(FrameContext);
+  return frame.width < 1 ? offset * scale : 0;
+}
+
 export function random(seed: number): () => number {
   let state = seed >>> 0;
   return () => {

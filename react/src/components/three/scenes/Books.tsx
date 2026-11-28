@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import type { Group } from 'three';
-import { Float, Glow, GoldMaterial, Particles, palette, useFit, useParallax, useTicker } from '../shared';
+import { Float, Glow, GoldMaterial, Particles, palette, useFit, useNudge, useParallax, useTicker } from '../shared';
 
 const covers = ['#7a1f2b', '#1f3b73', '#245c47', '#5a2a6e', '#8a4b1c', '#2b2f5c'];
 const radius = 1.9;
@@ -51,6 +51,7 @@ export function BooksScene() {
   const ring = useRef<Group>(null);
   const items = useRef<(Group | null)[]>([]);
   const scale = useFit(5.4);
+  const nudge = useNudge(0.1, scale);
 
   useParallax(root, 0.25);
   useTicker((time, delta) => {
@@ -63,7 +64,7 @@ export function BooksScene() {
   });
 
   return (
-    <group ref={root} scale={scale}>
+    <group ref={root} position={[nudge, 0, 0]} scale={scale}>
       <Glow scale={6.5} opacity={0.4} />
       <Glow scale={2.2} opacity={0.6} color="#fff2c4" />
       <group rotation={[0.22, 0, 0]}>
@@ -94,7 +95,7 @@ export function BooksScene() {
           </mesh>
         </Float>
       </group>
-      <Particles count={120} radius={3} height={4} seed={17} />
+      <Particles count={120} radius={2.2} height={4} seed={17} />
     </group>
   );
 }

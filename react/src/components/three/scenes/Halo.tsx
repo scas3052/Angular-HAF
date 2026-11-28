@@ -8,6 +8,7 @@ import {
   glowTexture,
   palette,
   useFit,
+  useNudge,
   useParallax,
   useTicker,
 } from '../shared';
@@ -31,8 +32,9 @@ export function HaloScene() {
   const core = useRef<Mesh>(null);
   const cage = useRef<Mesh>(null);
   const shell = useRef<Points>(null);
-  const scale = useFit(5.6);
-  const positions = useMemo(() => shellPositions(420, 2.9), []);
+  const scale = useFit(6.4);
+  const nudge = useNudge(0.16, scale);
+  const positions = useMemo(() => shellPositions(420, 2.6), []);
 
   useParallax(root, 0.3);
   useTicker((time, delta) => {
@@ -49,7 +51,7 @@ export function HaloScene() {
   });
 
   return (
-    <group ref={root} scale={scale}>
+    <group ref={root} position={[nudge, 0, 0]} scale={scale}>
       <Glow scale={6.5} opacity={0.4} color={palette.violet} />
       <Glow scale={3} opacity={0.55} />
       <Float speed={0.7} amplitude={0.1}>

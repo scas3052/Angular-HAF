@@ -3,7 +3,7 @@ import { useLoader } from '@react-three/fiber';
 import { SRGBColorSpace, TextureLoader, type Group } from 'three';
 import { galleryImages } from '../../../content';
 import { gallerySized } from '../../../lib/media';
-import { Glow, GoldMaterial, Particles, useFit, useParallax, useTicker } from '../shared';
+import { Glow, GoldMaterial, Particles, useFit, useNudge, useParallax, useTicker } from '../shared';
 
 const radius = 2.6;
 const frameHeight = 1;
@@ -39,7 +39,8 @@ function Photos() {
 export function GalleryRingScene() {
   const root = useRef<Group>(null);
   const ring = useRef<Group>(null);
-  const scale = useFit(6.4);
+  const scale = useFit(6.6);
+  const nudge = useNudge(0.14, scale);
 
   useParallax(root, 0.2);
   useTicker((time, delta) => {
@@ -49,7 +50,7 @@ export function GalleryRingScene() {
   });
 
   return (
-    <group ref={root} scale={scale}>
+    <group ref={root} position={[nudge, 0, 0]} scale={scale}>
       <Glow scale={7} opacity={0.35} />
       <group rotation={[0.16, 0, 0]} position={[0, 0.1, -0.6]}>
         <group ref={ring}>
@@ -62,7 +63,7 @@ export function GalleryRingScene() {
           <GoldMaterial />
         </mesh>
       </group>
-      <Particles count={130} radius={3.4} height={4.2} seed={29} />
+      <Particles count={130} radius={2.6} height={4.2} seed={29} />
     </group>
   );
 }
