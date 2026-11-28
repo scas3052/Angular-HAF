@@ -22,9 +22,11 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
   --header-h: 84px;
-  --font-display: 'Cinzel', 'Playfair Display', 'Noto Serif Telugu', serif;
-  --font-serif: 'Playfair Display', 'Noto Serif Telugu', Georgia, serif;
-  --font-body: 'Manrope', 'Noto Serif Telugu', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Cinzel', 'Ramabhadra', 'Playfair Display', serif;
+  --font-ui: 'Cinzel', 'Ramabhadra', serif;
+  --font-serif: 'Playfair Display', 'Tiro Telugu', Georgia, serif;
+  --font-body: 'Alegreya', 'Anek Telugu', Georgia, serif;
+  --font-script: 'Great Vibes', 'Tiro Telugu', cursive;
   color-scheme: light;
 }
 
@@ -46,13 +48,15 @@ html {
   scrollbar-gutter: stable;
   scroll-padding-top: calc(var(--header-h) + 15px);
   background: var(--ink-900);
+  /* Single-weight Telugu faces (Ramabhadra, Tiro Telugu) look smeared when faux-bolded. */
+  font-synthesis-weight: none;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.65;
   color: var(--text);
   background: var(--cream);
@@ -187,12 +191,17 @@ main:focus {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  margin: 0 0 0.75rem;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  margin: 0 0 0.6rem;
+  font-family: var(--font-script);
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1.2;
   color: var(--gold-ink);
+}
+
+html:lang(te) .eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.98rem;
 }
 
 .eyebrow::before {
@@ -217,7 +226,7 @@ html:lang(te) .section-title {
 
 .section-text {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.12rem;
   color: var(--muted);
 }
 
@@ -240,9 +249,10 @@ html:lang(te) .section-title {
   padding: 0.8rem 1.6rem;
   border: 0;
   border-radius: 999px;
+  font-family: var(--font-ui);
   font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
   text-decoration: none;
   cursor: pointer;
   overflow: hidden;
@@ -351,8 +361,10 @@ html:lang(te) .section-title {
   padding: 0.55rem 1.1rem;
   border: 0;
   border-radius: 999px;
-  font-size: 0.88rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
   font-weight: 700;
+  letter-spacing: 0.04em;
   color: var(--ink-800);
   background: #fff;
   box-shadow: inset 0 0 0 1px rgba(20, 27, 61, 0.12), var(--shadow-sm);
@@ -478,9 +490,16 @@ html:lang(te) .section-title {
 }
 
 .field label {
+  font-family: var(--font-ui);
   font-weight: 700;
   font-size: 0.9rem;
+  letter-spacing: 0.05em;
   color: var(--ink-800);
+}
+
+/* Tracking suits Cinzel's capitals but spreads Telugu syllables apart. */
+html:lang(te) :is(.btn, .chip, .field label, .nav-link, .lang-switch, .drawer-group-label) {
+  letter-spacing: 0;
 }
 
 .field input,

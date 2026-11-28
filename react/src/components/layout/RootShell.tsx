@@ -15,9 +15,11 @@ function loadFonts(): Promise<void> {
   if (typeof document === 'undefined' || !('fonts' in document)) return Promise.resolve();
   const loads = Promise.all([
     document.fonts.load('700 1em Cinzel'),
-    document.fonts.load('400 1em Manrope'),
+    document.fonts.load('400 1em Alegreya'),
     document.fonts.load('700 1em "Playfair Display"'),
-    document.fonts.load('600 1em "Noto Serif Telugu"', String.fromCharCode(0x0c05)),
+    document.fonts.load('400 1em "Great Vibes"'),
+    document.fonts.load('400 1em Ramabhadra', String.fromCharCode(0x0c05)),
+    document.fonts.load('400 1em "Anek Telugu"', String.fromCharCode(0x0c05)),
   ]).then(
     () => undefined,
     () => undefined,

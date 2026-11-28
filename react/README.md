@@ -88,6 +88,23 @@ react/
   - `/Telugu/origin-telugu.html` → `/telugu/origin`, and the same pattern for every page. An
     unknown page name falls back to `home`.
 
+## Typography
+
+The fonts load from Google Fonts in `index.html`, and `src/styles/global.css` assigns them to
+roles. The Latin fonts have no Telugu letters, so each role also names a Telugu font.
+
+| Role | Variable | Latin | Telugu |
+| --- | --- | --- | --- |
+| Headings and the site name | `--font-display` | Cinzel | Ramabhadra |
+| Navigation, buttons, chips, form labels and small labels | `--font-ui` | Cinzel | Ramabhadra |
+| Card titles, chapter headings and scripture quotes | `--font-serif` | Playfair Display | Tiro Telugu |
+| Body text | `--font-body` | Alegreya | Anek Telugu |
+| Section eyebrows | `--font-script` | Great Vibes | Ramabhadra (Telugu pages switch eyebrows to `--font-ui`) |
+
+`font-synthesis-weight: none` stops the browser from faking bold on Ramabhadra and Tiro Telugu,
+which each have a single weight. Between 1240 px and 1365 px the desktop nav hides its icons so
+the wide Cinzel labels fit on one line.
+
 ## Motion and transitions
 
 - **App shell:** a boot overlay covers the first paint until the web fonts are ready (1.2 s at

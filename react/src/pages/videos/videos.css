@@ -140,8 +140,9 @@
   border-radius: 999px;
   background: rgb(245 196 81 / 0.14);
   color: var(--gold-300);
+  font-family: var(--font-ui);
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.04em;
   backdrop-filter: blur(6px);
 }

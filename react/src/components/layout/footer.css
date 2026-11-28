@@ -91,6 +91,7 @@
 }
 
 .footer-link small {
+  font-family: var(--font-ui);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;

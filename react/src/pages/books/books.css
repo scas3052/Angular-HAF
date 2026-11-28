@@ -169,7 +169,9 @@
   align-items: center;
   gap: 0.55rem;
   color: var(--gold-ink);
-  font-weight: 600;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .book-desc {

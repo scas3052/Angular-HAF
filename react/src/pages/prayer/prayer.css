@@ -303,6 +303,8 @@
 .prayer-verse-chip span {
   min-width: 0;
   overflow: hidden;
+  font-family: var(--font-serif);
+  font-style: italic;
   color: var(--muted);
   text-overflow: ellipsis;
 }

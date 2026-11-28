@@ -211,8 +211,10 @@
 
 .testimony-role {
   margin: 0 0 0.6rem;
+  font-family: var(--font-ui);
   font-size: 0.88rem;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   color: var(--muted);
 }
 
