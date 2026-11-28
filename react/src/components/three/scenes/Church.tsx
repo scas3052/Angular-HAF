@@ -1,10 +1,33 @@
 import { useRef } from 'react';
+import { useThree } from '@react-three/fiber';
 import type { Group } from 'three';
 import { Glow, GoldMaterial, Particles, palette, useFit, useParallax, useTicker } from '../shared';
 
 const wall = '#f3ead7';
 const roof = '#27315f';
 const windowGlow = '#ffcf70';
+
+// Canvas pixels kept clear between the fixed header and the steeple's cross, and below the base
+// (the hero's bottom curve plus a gap).
+const HEADER_GAP = 32;
+const CLEAR_BOTTOM = 84;
+// How far the cross tip and the base rim reach from the canvas centre per unit of scale, in half
+// canvas heights, at their furthest on screen as the church turns, with the drop applied below.
+const REACH_UP = 1.15;
+const REACH_DOWN = 1.28;
+
+/** Height of the fixed header, which shrinks on small screens. */
+function headerHeight(): number {
+  return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 84;
+}
+
+/** Largest scale at which the whole church, cross included, fits between the header and the curve. */
+function useHeightFit(): number {
+  // Any resize can cross the breakpoint where the header shrinks, so react to width changes too.
+  const size = useThree((state) => state.size);
+  const room = (clear: number) => Math.max(0, 1 - (2 * clear) / size.height);
+  return Math.min(room(headerHeight() + HEADER_GAP) / REACH_UP, room(CLEAR_BOTTOM) / REACH_DOWN);
+}
 
 const trees: [number, number, number][] = [
   [-1.55, -1.2, 0.95],
@@ -45,7 +68,10 @@ function SideWindows({ side }: { side: 1 | -1 }) {
 export function ChurchScene() {
   const root = useRef<Group>(null);
   const turntable = useRef<Group>(null);
-  const scale = useFit(5.4);
+  // Width alone would let the church grow until its cross rises past the top of the hero.
+  const scale = Math.min(useFit(5.4), useHeightFit());
+  // Lowering the church hands its tall steeple some of the room the low base leaves free.
+  const drop = -0.24 * scale;
 
   useParallax(root, 0.25);
   useTicker((_, delta) => {
@@ -53,7 +79,7 @@ export function ChurchScene() {
   });
 
   return (
-    <group ref={root} scale={scale}>
+    <group ref={root} position={[0, drop, 0]} scale={scale}>
       <Glow scale={7} opacity={0.35} position={[0, 0.2, -1.5]} />
       <group rotation={[0.24, 0, 0]} position={[0, -0.1, 0]}>
         <group ref={turntable} rotation={[0, -0.6, 0]}>
