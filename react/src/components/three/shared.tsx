@@ -30,14 +30,14 @@ export function useTicker(callback: (time: number, delta: number) => void): void
   });
 }
 
-/** Eases an object's rotation towards the window pointer. */
-export function useParallax(ref: RefObject<Object3D | null>, strength = 0.3): void {
+/** Eases an object's rotation towards the window pointer; `tilt` scales the up/down pitch. */
+export function useParallax(ref: RefObject<Object3D | null>, strength = 0.3, tilt = 0.5): void {
   useFrame((_, delta) => {
     const target = ref.current;
     if (!target) return;
     const k = 1 - Math.exp(-Math.min(delta, 0.05) * 2.5);
     target.rotation.y += (pointer.x * strength - target.rotation.y) * k;
-    target.rotation.x += (-pointer.y * strength * 0.5 - target.rotation.x) * k;
+    target.rotation.x += (-pointer.y * strength * tilt - target.rotation.x) * k;
   });
 }
 
