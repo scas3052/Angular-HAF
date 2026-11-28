@@ -420,11 +420,14 @@
   cursor: pointer;
 }
 
+/* The global svg reset caps max-width at 100%, which squeezed the ring off-centre. */
 .back-to-top svg {
   position: absolute;
-  inset: -5px;
-  width: calc(100% + 10px);
-  height: calc(100% + 10px);
+  top: -7px;
+  left: -7px;
+  width: calc(100% + 14px);
+  height: calc(100% + 14px);
+  max-width: none;
   transform: rotate(-90deg);
 }
 

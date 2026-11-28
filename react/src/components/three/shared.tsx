@@ -1,4 +1,4 @@
-import { useMemo, useRef, type ReactNode, type RefObject } from 'react';
+import { createContext, useContext, useMemo, useRef, type ReactNode, type RefObject } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import {
   AdditiveBlending,
@@ -41,10 +41,20 @@ export function useParallax(ref: RefObject<Object3D | null>, strength = 0.3): vo
   });
 }
 
-/** Scale factor that keeps a model of the given world width inside narrow canvases. */
+/** Centre and width of the scene's layout column, as fractions of a canvas that may bleed past it. */
+export interface Frame {
+  x: number;
+  y: number;
+  width: number;
+}
+
+export const FrameContext = createContext<Frame>({ x: 0.5, y: 0.5, width: 1 });
+
+/** Scale factor that keeps a model of the given world width inside narrow columns. */
 export function useFit(width: number): number {
   const viewportWidth = useThree((state) => state.viewport.width);
-  return Math.min(1, viewportWidth / width);
+  const frame = useContext(FrameContext);
+  return Math.min(1, (viewportWidth * frame.width) / width);
 }
 
 export function random(seed: number): () => number {

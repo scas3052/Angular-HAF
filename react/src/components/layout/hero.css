@@ -22,6 +22,12 @@
   z-index: 0;
 }
 
+/* The WebGL stage bleeds across the whole hero so glows and orbits fade out instead of
+   being cut at the column edge; Stage shifts the camera lens to keep the model on the column. */
+.page-hero-scene .scene-stage {
+  left: calc(-45 / 55 * 100%);
+}
+
 .page-hero-content {
   position: relative;
   z-index: 1;
@@ -122,6 +128,10 @@ html:lang(te) .page-hero-title {
   .page-hero-scene {
     width: 100%;
     opacity: 0.45;
+  }
+
+  .page-hero-scene .scene-stage {
+    left: 0;
   }
 
   .page-hero.has-scene .page-hero-inner {
